@@ -1,45 +1,62 @@
-
 # Stremio TV service for Media Station X
 
-This is a Media Station X service that opens Stremio TV Web.
+A [Media Station X](https://msx.benzac.de/info/) service that opens Stremio Web
+on your TV as soon as MSX finishes loading.
 
-NOTE: YOU MIGHT WANT THE [STREMIO SERVICE](https://www.stremio.com/download-service) RUNNING TOGETHER WITH THIS SERVICE.
+> **Note:** You might want the [Stremio streaming service](https://www.stremio.com/download-service)
+> running alongside this.
 
-# Update: [Since April 30, 2024 Stremio is now available on LG Content Store for models 2020+](https://blog.stremio.com/stremio-is-now-available-on-lg-tvs-for-models-2020/). I'm maintaining this repo public for now, as it can be usefull for people with older TV models.
+> **Update:** [Since April 30, 2024 Stremio is available on the LG Content Store for 2020+ models](https://blog.stremio.com/stremio-is-now-available-on-lg-tvs-for-models-2020/).
+> This repo stays public as it's still useful for older TV models.
 
 ## Motivation
 
-As in this repo's publication date there isn't an official Stremio app for LGTV's WebOS system. The methods to get around it are impratical, in need of additional hardware or infunctional in some televisions (casting, chromecast or native web browser).
+There is no official Stremio app for LG WebOS TVs (and other older smart-TV
+platforms). The usual workarounds — casting, Chromecast, or the native browser —
+are impractical, need extra hardware, or simply don't work on some sets.
 
 ## Solution
 
-With this in mind, recently I found out about Media Station X's existence, a cross-platform web application for creating customized media pages, as said by them in their website. Also found out about a MSX service (MSXPlayer) possible to configure to open webpages (like Stremio Web), but it has some problems in my view: this service is only available in russian and it requires to choose which webpage to open every time the app opens.
+Media Station X is a cross-platform web app for building custom media pages. It
+can be configured to open web pages (like Stremio Web) via a small JSON service.
+This repo provides that service so MSX opens Stremio automatically on launch,
+with no per-launch prompt.
 
-## Final Product
+## How it works
 
-I researched and developed this (low effort) MSX service that serves purely for opening the Stremio TV Web as soon as the Media Station X finishes loading.
+MSX loads [`start.json`](start.json), which points at
+[`data/content.json`](data/content.json):
 
+```json
+{ "action": "link:https://web.stremio.com" }
+```
 
-## Tutorial (LGTV's WebOS in mind but works to all devices)
+That `action` is the Stremio URL MSX opens. Change it to retarget (e.g. the
+Stremio v4 shell).
 
-1. Create a [Stremio account](https://www.stremio.com/register)
-2. Install the [Media Station X from the LG app store](https://us.lgappstv.com/main/tvapp/detail?appId=464834)
-3. Launch the Media Station X application
-   ![MSX Start Menu](https://raw.githubusercontent.com/bartche/msx/main/imgs/msxmain.jpeg)
-5. Navigate to Settings → Validate Links → No
-   ![MSX Validade Links Menu](https://raw.githubusercontent.com/bartche/msx/main/imgs/validadelinks.jpeg)
-7. Navigate to Settings → Start Parameter → Setup
-   ![MSX Start Parameters](https://raw.githubusercontent.com/bartche/msx/main/imgs/startparam.jpeg)
-9. Set the security lock (for HTTPS mode) and enter:
-   ```bartche.github.io```
-10. Save it and you are done!
+## Tutorial (written for LG WebOS, works on any device)
+
+1. Create a [Stremio account](https://www.stremio.com/register).
+2. Install [Media Station X](https://us.lgappstv.com/main/tvapp/detail?appId=464834) from the LG app store.
+3. Launch Media Station X.
+   ![MSX Start Menu](https://raw.githubusercontent.com/dbilalis/msx/main/imgs/msxmain.jpeg)
+4. Go to **Settings → Validate Links → No**.
+   ![MSX Validate Links Menu](https://raw.githubusercontent.com/dbilalis/msx/main/imgs/validadelinks.jpeg)
+5. Go to **Settings → Start Parameter → Setup**.
+   ![MSX Start Parameters](https://raw.githubusercontent.com/dbilalis/msx/main/imgs/startparam.jpeg)
+6. Set the security lock (for HTTPS mode) and enter:
+   ```
+   dbilalis.github.io
+   ```
+7. Save — you're done.
 
 ## Disclaimer
 
-I'm not the owner of any program or website presented here, nor do I know their owners.
-Stremio TV Web is an unmaintained outdated version of Stremio and you might encounter some bugs and issues that will not be solved as [said by Stremio team](https://www.reddit.com/r/Stremio/comments/1bjklx8/comment/kvv4qn4).
+I'm not the owner of any program or website referenced here. Stremio TV Web is an
+unmaintained, outdated version of Stremio, so you may hit bugs that
+[won't be fixed](https://www.reddit.com/r/Stremio/comments/1bjklx8/comment/kvv4qn4).
 
-## Reference
+## References
 
 - [Stremio](https://www.stremio.com/)
 - [Stremio TV Web](https://tv.strem.io/)
